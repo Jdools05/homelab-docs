@@ -21,7 +21,7 @@ User → power-playlist.jdools.com
 | **Hosting** | Kubernetes (k3s) | Container orchestration |
 | **Web Server** | NGINX (for Next.js static export) or custom | Static file serving / reverse proxy |
 | **Authentication** | Spotify OAuth 2.0 | User authentication via Spotify accounts |
-| **Database** | PostgreSQL (self-hosted) | Store user playlists and preferences |
+| **Database** | PostgreSQL (dedicated Proxmox VM, outside the k3s cluster) | Store user playlists and preferences |
 
 ## Spotify Integration
 

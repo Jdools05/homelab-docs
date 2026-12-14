@@ -32,7 +32,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 - apiVersion: networking.k8s.io/v1
   kind: Ingress
   metadata:
@@ -62,7 +62,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 - apiVersion: networking.k8s.io/v1
   kind: Ingress
   metadata:
@@ -92,7 +92,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 - apiVersion: networking.k8s.io/v1
   kind: Ingress
   metadata:
@@ -124,7 +124,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 - apiVersion: networking.k8s.io/v1
   kind: Ingress
   metadata:
@@ -155,7 +155,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 - apiVersion: networking.k8s.io/v1
   kind: Ingress
   metadata:
@@ -186,7 +186,7 @@ items:
   status:
     loadBalancer:
       ingress:
-      - ip: 10.10.30.100
+      - ip: 10.10.x.100
 kind: List
 metadata:
   resourceVersion: ""

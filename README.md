@@ -73,6 +73,7 @@ This repository documents the homelab infrastructure: a Proxmox VE host running 
 
 ## Documentation Structure
 
+- **[diagrams.md](./diagrams.md)** - Mermaid diagrams: full-stack overview, network topology, request path, storage, cluster, routing, backups, and per-service architecture
 - **[infrastructure/](./infrastructure/)** - Hardware, networking, and Proxmox configuration
 - **[kubernetes/](./kubernetes/)** - Kubernetes cluster architecture and manifests
 - **[services/](./services/)** - Detailed service documentation
