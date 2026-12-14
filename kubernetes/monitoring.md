@@ -79,7 +79,7 @@ MSYS2 rewrite.
 ## Viewing the Stack
 
 Prometheus, Alertmanager, and Grafana all expose services inside the cluster.
-External access is via Ingress → Traefik → pod, on the MetalLB IP (`10.10.30.100`).
+External access is via Ingress → Traefik → pod, on the MetalLB IP (`10.10.x.100`).
 
 For devices on the tailnet, Grafana and Prometheus are also exposed directly over
 the tailnet via the Tailscale Kubernetes operator — see
