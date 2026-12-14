@@ -6,17 +6,16 @@ A static portfolio site with a glassmorphism UI and animated aurora background. 
 
 ## Architecture
 
-```
-Kubernetes ConfigMap (landing-page-html)
-  ├── index.html (aurora UI)
-  ├── sitemap.xml
-  └── robots.txt
-        │ mounted as volume
-        ▼
-NGINX Alpine Pod (port 80/TCP)
-        │ ClusterIP service
-        ▼
-Traefik Ingress → jdools.com
+```mermaid
+flowchart TB
+    subgraph CM["Kubernetes ConfigMap (landing-page-html)"]
+        IDX["index.html (aurora UI)"]
+        SITEMAP["sitemap.xml"]
+        ROBOTS["robots.txt"]
+    end
+
+    CM -->|"mounted as volume"| NGINX["NGINX Alpine pod<br/>(port 80/TCP)"]
+    NGINX -->|"ClusterIP service"| TRF["Traefik Ingress → jdools.com"]
 ```
 
 ## Technology Stack

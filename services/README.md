@@ -13,13 +13,15 @@ This directory contains documentation for each service running on the homelab in
 
 All services run on the k3s Kubernetes cluster and are exposed via Traefik ingress controller:
 
-```
-Internet → OPNsense (NAT) → MetalLB IP → Traefik Ingress
-    ├── jdools.com              → landing-page pod (NGINX, ConfigMap volume)
-    ├── mock-trading.jdools.com → mock-trading pod (NGINX serving Expo build)
-    ├── power-playlist.jdools.com
-    │   ├── /api/*              → power-playlist-api:3000 (Node.js REST API)
-    │   └── /*                  → power-playlist-web:80  (Next.js static export)
-    ├── aoa-marching-cubes.jdools.com → aoa-marching-cubes pod (Java 3D viz)
-    └── *.jdools.com (catch-all)  → dynamic-404 handler (Python/Alpine)
+```mermaid
+flowchart LR
+    INET(["Internet"]) --> OPN["OPNsense (NAT)"] --> MLB["MetalLB IP"] --> TRF["Traefik Ingress"]
+
+    TRF -->|"jdools.com"| LP["landing-page pod<br/>(NGINX, ConfigMap volume)"]
+    TRF -->|"www.jdools.com"| WWW["www-to-apex middleware<br/>308 → jdools.com"]
+    TRF -->|"mock-trading.jdools.com"| MT["mock-trading pod<br/>(NGINX serving Expo build)"]
+    TRF -->|"power-playlist.jdools.com /api/*"| PPA["power-playlist-api:3000<br/>(Node.js REST API)"]
+    TRF -->|"power-playlist.jdools.com /*"| PPW["power-playlist-web:80<br/>(Next.js static export)"]
+    TRF -->|"aoa-marching-cubes.jdools.com"| AOA["aoa-marching-cubes pod<br/>(Three.js 3D viz)"]
+    TRF -->|"*.jdools.com (catch-all)"| D404["dynamic-404 handler<br/>(Python/Alpine)"]
 ```

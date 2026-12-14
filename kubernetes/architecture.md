@@ -6,25 +6,24 @@ The homelab runs a k3s cluster (v1.34.5) with 3 nodes: 1 control plane and 2 wor
 
 ## Cluster Topology
 
-```
-┌─────────────────────────────────────────────────────┐
-│              k3s Cluster (v1.34.5)                  │
-│                                                     │
-│  ┌──────────────────┐    ┌──────────────────┐       │
-│  │ Control Plane    │    │ Worker Node #1   │       │
-│  │ (k8s-control-1)  │    │ (k8s-worker-1)   │       │
-│  │                  │    │                  │       │
-│  │ - etcd, API srv  │    │ - App pods       │       │
-│  │ - Traefik (LB)   │    │ - Longhorn agent │       │
-│  └──────────────────┘    └──────────────────┘       │
-│                                                     │
-│  ┌──────────────────┐                               │
-│  │ Worker Node #2   │                               │
-│  │ (k8s-worker-2)   │                               │
-│  │ - App pods       │                               │
-│  │ - Longhorn agent │                               │
-│  └──────────────────┘                               │
-└─────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph CLUSTER["k3s Cluster (v1.34.5)"]
+        subgraph CTRL["Control Plane (k8s-control-1)"]
+            ETCD["etcd, API server"]
+            TRF["Traefik (LB)"]
+        end
+
+        subgraph WK1["Worker Node #1 (k8s-worker-1)"]
+            APPS1["App pods"]
+            LH1["Longhorn agent"]
+        end
+
+        subgraph WK2["Worker Node #2 (k8s-worker-2)"]
+            APPS2["App pods"]
+            LH2["Longhorn agent"]
+        end
+    end
 ```
 
 ## Node Specifications

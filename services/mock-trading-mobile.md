@@ -6,23 +6,25 @@ A paper trading application that lets users practice stock trading with virtual 
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────┐
-│  Client Layer                                       │
-│  ├── Mobile App (React Native / Expo)               │
-│  └── Web App (Expo web build served by NGINX)       │
-└──────────────────────┬──────────────────────────────┘
-                       ▼
-┌─────────────────────────────────────────────────────┐
-│  Backend: Supabase Cloud                            │
-│  ├── PostgreSQL Database                            │
-│  ├── Authentication (email/password)                │
-│  └── Edge Functions (Deno runtime, Finnhub API key) │
-└──────────────────────┬──────────────────────────────┘
-                       ▼
-┌─────────────────────────────────────────────────────┐
-│  External: Finnhub API (stock quotes) + TradingView │
-└─────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph CLIENT["Client Layer"]
+        MOB["Mobile App<br/>(React Native / Expo)"]
+        WEB["Web App<br/>(Expo web build served by NGINX)"]
+    end
+
+    subgraph SUPA["Backend: Supabase Cloud"]
+        PG["PostgreSQL Database"]
+        AUTH["Authentication<br/>(email/password)"]
+        EDGE["Edge Functions<br/>(Deno runtime, Finnhub API key)"]
+    end
+
+    subgraph EXT["External"]
+        FIN["Finnhub API<br/>(stock quotes)"]
+        TV["TradingView"]
+    end
+
+    CLIENT --> SUPA --> EXT
 ```
 
 ## Technology Stack

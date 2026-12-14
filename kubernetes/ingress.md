@@ -6,17 +6,17 @@ Traefik v3.6 is the ingress controller, installed via Helm in `kube-system`. It 
 
 ## Traffic Flow
 
-```
-Internet → Router → Switch → OPNsense (NAT) → MetalLB IP (10.10.x.100)
-    → Traefik Ingress Controller (DaemonSet on all nodes)
-        ├── jdools.com           → landing-page service
-        ├── www.jdools.com       → 301 → jdools.com (www-to-apex middleware)
-        ├── mock-trading.jdools.com  → mock-trading service
-        ├── power-playlist.jdools.com
-        │   ├── /api/*           → power-playlist-api:3000
-        │   └── /*               → power-playlist-web:80
-        ├── aoa-marching-cubes.jdools.com → aoa-marching-cubes service
-        └── *.jdools.com (catch-all)     → dynamic-404 handler
+```mermaid
+flowchart LR
+    INET(["Internet"]) --> ROUTER["Router"] --> SWITCH["Switch"] --> OPN["OPNsense (NAT)"] --> MLB["MetalLB IP<br/>10.10.x.100"] --> TRF["Traefik Ingress Controller<br/>(DaemonSet on all nodes)"]
+
+    TRF -->|"jdools.com"| LP["landing-page service"]
+    TRF -->|"www.jdools.com"| WWW["www-to-apex middleware<br/>308 → jdools.com (path preserved)"]
+    TRF -->|"mock-trading.jdools.com"| MT["mock-trading service"]
+    TRF -->|"power-playlist.jdools.com /api/*"| PPA["power-playlist-api:3000"]
+    TRF -->|"power-playlist.jdools.com /*"| PPW["power-playlist-web:80"]
+    TRF -->|"aoa-marching-cubes.jdools.com"| AOA["aoa-marching-cubes service"]
+    TRF -->|"*.jdools.com (catch-all)"| D404["dynamic-404 handler"]
 ```
 
 ## Routing Rules

@@ -60,7 +60,8 @@ flowchart TB
             TRAFIK["Traefik v3.6<br/>ingress controller"]
             METAL["MetalLB<br/>L2 load balancer · 10.10.x.100"]
             LONG["Longhorn v1.7<br/>2× replicated block storage"]
-            PROM["Prometheus stack<br/>monitoring"]
+            PROM["Prometheus + Grafana<br/>monitoring"]
+            TSOP["Tailscale operator<br/>tailnet access"]
             APPS["Application pods<br/>(default namespace)"]
         end
     end
@@ -288,9 +289,16 @@ flowchart TB
     subgraph MON["monitoring"]
         PROM["Prometheus :9090<br/>8 GB PVC"]
         AM["Alertmanager :9093<br/>2 GB PVC"]
+        GRA["Grafana<br/>grafana.jdools.com (public)"]
         NEX["Node Exporter :9100 (DaemonSet)"]
         KSM["kube-state-metrics"]
         PGW["Pushgateway"]
+        PROMOP["kube-prometheus-stack operator"]
+    end
+
+    subgraph TSS["tailscale-system"]
+        TSOP["tailscale-operator"]
+        TSPX["Proxy StatefulSets<br/>(Grafana, Prometheus)"]
     end
 ```
 
@@ -307,6 +315,7 @@ flowchart LR
     IN(["Inbound traffic<br/>→ MetalLB 10.10.x.100"]) --> TRF["Traefik v3.6<br/>ingress controller"]
 
     TRF -->|"jdools.com /"| LP["landing-page:80<br/>nginx:alpine"]
+    TRF -->|"www.jdools.com"| WWW["www-to-apex middleware<br/>308 → jdools.com (path preserved)"]
     TRF -->|"mock-trading.jdools.com /"| MT["mock-trading:80<br/>Expo web build"]
     TRF -->|"power-playlist.jdools.com<br/>/api (priority 200)"| PPA["power-playlist-api:3000<br/>Node.js REST"]
     TRF -->|"power-playlist.jdools.com<br/>/ (priority 100)"| PPW["power-playlist-web:80<br/>Next.js static export"]
@@ -347,22 +356,34 @@ flowchart TB
         BATCH["Batch jobs"]
     end
 
-    subgraph PROMNS["monitoring namespace"]
-        PROM["Prometheus :9090<br/>8 GB Longhorn PVC"]
-        AM["Alertmanager :9093"]
+    subgraph PROMNS["monitoring namespace — kube-prometheus-stack (Helm)"]
+        PROM["Prometheus<br/>(StatefulSet)"]
+        AM["Alertmanager"]
+        GRA["Grafana<br/>preconfigured dashboards"]
         PGW["Pushgateway"]
-        PROMQ["PromQL queries<br/>(ad-hoc exploration)"]
+        PROMOP["operator<br/>(watches Prometheus CRDs)"]
+    end
+
+    subgraph ACCESS["Access paths"]
+        PUB["grafana.jdools.com<br/>(Traefik ingress — public)"]
+        TNET["Tailnet via Tailscale operator<br/>MagicDNS: monitoring-prometheus-stack-*.<br/>…taile4e2f7.ts.net"]
+        PF["kubectl port-forward<br/>(local admin)"]
     end
 
     NEX --> PROM
     KSM --> PROM
     APPM --> PROM
     BATCH --> PGW --> PROM
+    PROMOP -.->|reconciles| PROM
     PROM --> AM
-    PROM --> PROMQ
+    PROM --> GRA
+    GRA --> PUB
+    PROM --> TNET
+    GRA --> TNET
+    PROM --> PF
 ```
 
-All monitoring endpoints are internal-only (ClusterIP) — not exposed externally.
+Grafana is publicly exposed at `grafana.jdools.com`; Prometheus and Alertmanager are internal-only (reachable via tailnet or port-forward). See [kubernetes/monitoring.md](./kubernetes/monitoring.md) and [kubernetes/tailscale-operator.md](./kubernetes/tailscale-operator.md).
 
 ---
 

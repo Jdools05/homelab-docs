@@ -18,11 +18,12 @@ This directory contains documentation and assets for all websites hosted on the 
 
 All websites are hosted on the k3s Kubernetes cluster:
 
-```
-Internet → Router → Switch → OPNsense (NAT) → MetalLB IP → Traefik Ingress → Service → Pod
-                                                         │
-                                                         ├── jdools.com → landing-page pod (ConfigMap volume)
-                                                         └── mock-trading.jdools.com → mock-trading pod (NGINX serving Expo build)
+```mermaid
+flowchart LR
+    INET(["Internet"]) --> ROUTER["Router"] --> SWITCH["Switch"] --> OPN["OPNsense (NAT)"] --> MLB["MetalLB IP"] --> TRF["Traefik Ingress"] --> SVC["Service"] --> POD["Pod"]
+
+    TRF -->|"jdools.com"| LP["landing-page pod<br/>(ConfigMap volume)"]
+    TRF -->|"mock-trading.jdools.com"| MT["mock-trading pod<br/>(NGINX serving Expo build)"]
 ```
 
 ## Technology Stack Summary

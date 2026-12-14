@@ -54,23 +54,18 @@ Lists all service URLs with last modification dates and priority rankings. Updat
 
 ## Deployment Architecture
 
-```
-┌─────────────────────────────────────────────────────┐
-│  Kubernetes ConfigMap (landing-page-html)           │
-│  ├── index.html (main page)                         │
-│  ├── sitemap.xml                                    │
-│  └── robots.txt                                     │
-└──────────────────────┬──────────────────────────────┘
-                       │ mounted as volume
-                       ▼
-┌─────────────────────────────────────────────────────┐
-│  NGINX Pod (nginx:alpine)                           │
-│  - Serves static files from ConfigMap               │
-│  - Port 80/TCP                                      │
-└──────────────────────┬──────────────────────────────┘
-                       │ ClusterIP service
-                       ▼
-┌─────────────────────────────────────────────────────┐
-│  Traefik Ingress → jdools.com                       │
-└─────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph CM["Kubernetes ConfigMap (landing-page-html)"]
+        IDX["index.html (main page)"]
+        SITEMAP["sitemap.xml"]
+        ROBOTS["robots.txt"]
+    end
+
+    subgraph POD["NGINX Pod (nginx:alpine)"]
+        SERVE["Serves static files from ConfigMap<br/>Port 80/TCP"]
+    end
+
+    CM -->|"mounted as volume"| POD
+    POD -->|"ClusterIP service"| TRF["Traefik Ingress → jdools.com"]
 ```

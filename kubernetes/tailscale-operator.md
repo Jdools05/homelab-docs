@@ -15,28 +15,25 @@ The two routes are independent and can coexist.
 
 ## Architecture
 
-```
-                          Tailnet (100.100.x.x / MagicDNS *.ts.net)
-                              |                         |
-                              |                         |
-              ┌───────────────▼───────────────┐  ┌──────▼───────────────────┐
-              │  operator device (k8s-control) │  │  client device (laptop)  │
-              │  tailscale-operator pod        │  │  MagicDNS enabled        │
-              └───────────────┬───────────────┘  └──────┬───────────────────┘
-                              │ 100.x.x.x                │ 100.x.x.x
-                              │   ^                      │   |
-                              │   | egress proxy (tailscale.com/expose)
-                              │   ▼                      │   |
-              ┌───────────────┴──────────────────────────┴───────────────┐
-              │  k3s cluster                                              │
-              │                                                         │
-              │   prometheus-stack-grafana              ┌──► grafana    │
-              │   prometheus-stack-kube-prometheus      │              │
-              │        │ (Service + annotation)         │  proxy StatefulSet
-              │        ▼                                │              │
-              │   ts-prometheus-stack-grafana-...       └──► grafana pod │
-              │   ts-prometheus-stack-...-prometheus-...            │
-              └────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph TN["Tailnet — 100.x.x.x / MagicDNS *.ts.net"]
+        CLIENT["Client device (laptop)<br/>MagicDNS enabled"]
+        OPDEV["Operator device (k8s-control)<br/>tailscale-operator pod"]
+        PROXY["Proxy StatefulSets (tag:k8s)<br/>ts-prometheus-stack-grafana-…<br/>ts-prometheus-stack-…-prometheus-…"]
+    end
+
+    subgraph CL["k3s cluster"]
+        GSVC["prometheus-stack-grafana<br/>(Service + annotation)"]
+        PSVC["prometheus-stack-kube-prom-prometheus<br/>(Service + annotation)"]
+        GPOD["grafana pod"]
+        PPOD["prometheus pod"]
+    end
+
+    CLIENT -->|"MagicDNS hostname → 100.x.x.x"| PROXY
+    OPDEV -.->|"egress proxy (tailscale.com/expose)"| PROXY
+    PROXY --> GSVC --> GPOD
+    PROXY --> PSVC --> PPOD
 ```
 
 The operator pod keeps its own `tailscaled` process running. Each annotated

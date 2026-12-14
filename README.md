@@ -4,50 +4,35 @@ This repository documents the homelab infrastructure: a Proxmox VE host running 
 
 ## Architecture Overview
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Homelab Network                          │
-│                                                             │
-│  ┌──────────────────┐        ┌──────────────────────────┐   │
-│  │   Internet/ISP   │        │   Internal Networks      │   │
-│  │                  │        │                          │   │
-│  │   WAN (DHCP)     ├───────►│  OPNsense Firewall VM    │   │
-│  │                  │        │  └─ NAT, routing, FW     │   │
-│  └──────────────────┘        └──────────────────────────┘   │
-│                              └──────────────────────────┘   │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │              Proxmox VE Host                         │   │
-│  │                                                      │   │
-│  │  CPU: Intel Xeon E5-2667 v3 (Dual, 16 cores)         │   │
-│  │  RAM: 128 GB DDR4                                    │   │
-│  │  Storage: 30TB LVM Thin Pool                         │   │
-│  │  Network: 4x 1GbE Bonded (LACP) → vmbr0 bridge       │   │
-│  └──────────────────────────────────────────────────────┘   │
-│                                                             │
-│  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐     │
-│  │ OPNsense     │   │ k8s Ctrl-1   │   │ k8s Worker-1 │     │
-│  │ (Firewall)   │   │ (Control)    │   │              │     │
-│  └──────────────┘   └──────────────┘   └──────────────┘     │
-│  ┌──────────────┐   ┌──────────────┐                        │
-│  │ k8s Worker-2 │   │ Nextcloud    │                        │
-│  │              │   │ (Cloud)      │                        │
-│  └──────────────┘   └──────────────┘                        │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    ISP(["🌐 Internet / ISP<br/>WAN (DHCP)"])
 
-┌─────────────────────────────────────────────────────────────┐
-│           Kubernetes Cluster (k3s v1.34.5)                  │
-│                                                             │
-│  Node Count: 3 (1 control + 2 workers)                      │
-│  Ingress: Traefik with MetalLB                              │
-│  Storage: Longhorn (distributed block storage)              │
-│                                                             │
-│  Services Exposed via Ingress:                              │
-│  ├── jdools.com              → Landing Page                 │
-│  ├── mock-trading.jdools.com → React Native App (Web)       │
-│  ├── power-playlist.jdools.com → Spotify Integration        │
-│  └── aoa-marching-cubes.jdools.com → Java 3D Visualization  │
-└─────────────────────────────────────────────────────────────┘
+    subgraph PVE["Proxmox VE Host — Intel Xeon E5-2667 v3 (dual, 16 cores) · 128 GB DDR4 · 30 TB LVM Thin Pool · 4× 1GbE bonded LACP → vmbr0"]
+        OPN["OPNsense Firewall VM<br/>NAT · routing · firewall"]
+        subgraph K3S["Kubernetes Cluster (k3s v1.34.5) — 3 nodes: 1 control + 2 workers · Traefik with MetalLB · Longhorn distributed block storage"]
+            CTRL["k8s-control-1<br/>(control plane)"]
+            WK1["k8s-worker-1"]
+            WK2["k8s-worker-2"]
+        end
+        NC["Nextcloud VM<br/>(cloud)"]
+    end
+
+    LAN["Internal Network<br/>10.10.x.1/16 · pod networking · inter-VM communication"]
+
+    ISP -->|WAN DHCP| OPN
+    OPN -->|NAT · default deny inbound| LAN
+    LAN --> CTRL & WK1 & WK2
+```
+
+```mermaid
+flowchart LR
+    MLB["MetalLB<br/>LoadBalancer IP"] --> TRF["Traefik v3.6<br/>Ingress Controller"]
+    TRF --> JD["jdools.com<br/>Landing Page"]
+    TRF --> MT["mock-trading.jdools.com<br/>React Native App (Web)"]
+    TRF --> PP["power-playlist.jdools.com<br/>Spotify Integration"]
+    TRF --> AOA["aoa-marching-cubes.jdools.com<br/>Three.js 3D Visualization"]
+    TRF --> D404["*.jdools.com (catch-all)<br/>Dynamic 404 Handler"]
 ```
 
 ## Quick Reference

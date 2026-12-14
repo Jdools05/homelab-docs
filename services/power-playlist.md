@@ -6,10 +6,11 @@ A Spotify integration service that lets users create and manage music playlists.
 
 ## Architecture
 
-```
-User → power-playlist.jdools.com
-    ├── /api/* → power-playlist-api:3000 (Node.js REST API)
-    └── /*     → power-playlist-web:80  (Next.js static export via NGINX)
+```mermaid
+flowchart LR
+    USER(["User"]) --> TRF["power-playlist.jdools.com<br/>(Traefik ingress)"]
+    TRF -->|"/api/*"| API["power-playlist-api:3000<br/>(Node.js REST API)"]
+    TRF -->|"/*"| WEB["power-playlist-web:80<br/>(Next.js static export via NGINX)"]
 ```
 
 ## Technology Stack

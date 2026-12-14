@@ -2,24 +2,22 @@
 
 ## Topology
 
-```
-Internet
-    │
-    ▼
-Home Router
-    │
-    ▼
-TP-Link Switch
-    │
-    ▼ 
-[OPNsense VM] ← WAN via vmbr0 (Treats home LAN as WAN)
-    │
-    ├── LAN: 10.10.x.1/16 → All VM containers
-    │     Used for: pod networking, inter-VM communication
-    │
-    └── vmbr0 bridge on Proxmox host
-          ├─ Management IP (untagged)
-          └─ Uplink to TP-Link T1600G-28TS switch
+```mermaid
+flowchart TB
+    INTERNET(["🌐 Internet"]) --> ROUTER["Home Router"]
+    ROUTER --> SWITCH["TP-Link T1600G-28TS<br/>smart switch"]
+    SWITCH -->|"4 ports → bond0 (LACP)"| VMBR0["vmbr0 bridge<br/>Proxmox host"]
+
+    subgraph OPN["OPNsense VM"]
+        WAN["WAN — DHCP from home router<br/>(treats home LAN as WAN)"]
+        LAN["LAN 10.10.x.1/16 (vmbr1)"]
+        WAN -->|"NAT · default deny inbound"| LAN
+    end
+
+    VMBR0 <--> WAN
+    LAN --> VMS["All VM containers<br/>pod networking · inter-VM communication"]
+    VMBR0 --> MGMT["Management IP (untagged)"]
+    VMBR0 --> TS0["tailscale0 — WireGuard remote access"]
 ```
 
 The OPNsense VM sits between the ISP and the internal network, handling NAT, routing, and firewall rules. The Proxmox host connects via a 4-link LACP bond (`bond0`) that bridges into `vmbr0`. All traffic currently flows untagged on `vmbr0` to the switch uplink.

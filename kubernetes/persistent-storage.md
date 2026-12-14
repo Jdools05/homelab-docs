@@ -6,9 +6,9 @@ The cluster uses Longhorn v1.7 as its distributed block storage system. It runs 
 
 ## Architecture
 
-```
-Pod → PVC → Longhorn Volume (replicated 2x across nodes)
-                              → Physical disk on worker nodes (via MainThin pool)
+```mermaid
+flowchart LR
+    POD["Pod"] --> PVC["PVC"] --> LV["Longhorn volume<br/>(replicated 2× across nodes)"] --> DISK["Physical disk on worker nodes<br/>(via MainThin pool)"]
 ```
 
 Longhorn runs as a DaemonSet with manager, CSI plugins, and engine images on every node. The Longhorn UI is available internally for volume management and snapshot creation.

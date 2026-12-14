@@ -19,25 +19,20 @@ referenced in `robots.txt` today but is not actually deployed.
 
 ## How the ConfigMap files are served
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  ConfigMap `landing-page-html` (default namespace)        │
-│  ├── index.html                                          │
-│  └── privacy-policy.html                                 │
-└───────────────────────┬──────────────────────────────────┘
-                        │ mounted as a volume at /usr/share/nginx/html
-                        ▼
-┌──────────────────────────────────────────────────────────┐
-│  `landing-page` deployment → NGINX pod (nginx:alpine)     │
-│  - Static files read from the ConfigMap volume           │
-│  - ConfigMap volume changes sync to the pod asynchronously │
-│  - A new pod is required for a newly added file to appear │
-└──────────────────────────────┬─────────────────────────────┘
-                               │ ClusterIP service (port 80)
-                               ▼
-┌──────────────────────────────────────────────────────────┐
-│  Traefik Ingress → jdools.com (edge)                      │
-└──────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph CM["ConfigMap landing-page-html (default namespace)"]
+        IDX["index.html"]
+        PP["privacy-policy.html"]
+    end
+
+    subgraph DEP["landing-page deployment → NGINX pod (nginx:alpine)"]
+        SERVE["Static files read from the ConfigMap volume"]
+        SYNC["ConfigMap volume changes sync to the pod asynchronously<br/>A new pod is required for a newly added file to appear"]
+    end
+
+    CM -->|"mounted as a volume at /usr/share/nginx/html"| DEP
+    DEP -->|"ClusterIP service (port 80)"| TRF["Traefik Ingress → jdools.com (edge)"]
 ```
 
 ### Why a rollout restart is required
