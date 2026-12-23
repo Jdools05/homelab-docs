@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12.5px; fill: #475569; }
+      .chassis-brand { font-size: 12.5px; font-weight: 700; fill: #e2e8f0; letter-spacing: 0.3px; }
+      .chassis-meta { font-size: 10.5px; fill: #94a3b8; }
+      .port-num { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .port-tag { font-size: 9px; font-weight: 600; text-anchor: middle; opacity: 0.92; letter-spacing: 0.2px; }
+      .sfp-num { font-size: 11px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }
+      .sfp-tag { font-size: 8.5px; fill: #64748b; text-anchor: middle; }
+      .box-title { font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+      .box-sub { font-size: 10.5px; text-anchor: middle; }
+      .group-label { font-size: 9.5px; font-weight: 600; fill: #64748b; text-anchor: middle; letter-spacing: 0.5px; }
+      .legend-text { font-size: 11px; fill: #334155; }
+      .note-text { font-size: 10.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- Outer Card Background (renders cleanly on both GitHub light & dark themes) -->
+  <rect x="0.5" y="0.5" width="1079" height="539" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">TP-Link T1600G-28TS — Physical Switch Port Map</text>
+  <text x="36" y="60" class="subtitle">24× 1GbE RJ45 + 4× SFP  ·  Active: Main Server, compute-01 &amp; compute-02  ·  Server 4 recorded (future)</text>
+
+  <!-- ==================== TOP ROW CALLOUTS (Even Ports) ==================== -->
+
+  <!-- Home Router Uplink: Port 2 -->
+  <g id="callout-uplink">
+    <rect x="36" y="84" width="132" height="52" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.75"/>
+    <text x="102" y="106" class="box-title" fill="#991b1b">Home Router</text>
+    <text x="102" y="123" class="box-sub" fill="#b91c1c">Port 2  ·  Uplink</text>
+    <!-- Drop line to switch top edge above port 2 -->
+    <line x1="86" y1="136" x2="86" y2="168" stroke="#dc2626" stroke-width="2.25"/>
+  </g>
+
+  <!-- Open Ports: 4, 6, 8 -->
+  <g id="callout-open">
+    <text x="206" y="156" class="group-label">4, 6, 8 — OPEN</text>
+  </g>
+
+  <!-- Main Server (Active): 10, 12, 14, 16 -->
+  <g id="callout-main-server">
+    <rect x="326" y="84" width="260" height="52" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="456" y="106" class="box-title" fill="#1e3a8a">Main Server — Proxmox VE 9.2</text>
+    <text x="456" y="123" class="box-sub" fill="#1d4ed8">Ports 10, 12, 14, 16 · LAG (VLANs 10–50)</text>
+    <!-- Drop lines to switch top edge above ports 10, 12, 14, 16 -->
+    <line x1="366" y1="136" x2="366" y2="168" stroke="#2563eb" stroke-width="2.25"/>
+    <line x1="426" y1="136" x2="426" y2="168" stroke="#2563eb" stroke-width="2.25"/>
+    <line x1="486" y1="136" x2="486" y2="168" stroke="#2563eb" stroke-width="2.25"/>
+    <line x1="546" y1="136" x2="546" y2="168" stroke="#2563eb" stroke-width="2.25"/>
+  </g>
+
+  <!-- compute-02 (Server 3 — Active): 18, 20, 22 (LACP V20/30), 24 (PXE V50 standalone) -->
+  <g id="callout-server-3">
+    <rect x="606" y="84" width="260" height="52" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="736" y="106" class="box-title" fill="#115e59">compute-02 — Alpine k3s (331 GiB*)</text>
+    <text x="736" y="123" class="box-sub" fill="#0f766e">P18,20,22: LAG3 (V20,30)  ·  P24: PXE (V50)</text>
+    <!-- Drop lines to switch top edge above ports 18, 20, 22, 24 -->
+    <line x1="646" y1="136" x2="646" y2="168" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="706" y1="136" x2="706" y2="168" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="766" y1="136" x2="766" y2="168" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="826" y1="136" x2="826" y2="168" stroke="#0e7490" stroke-width="2.25"/>
+  </g>
+
+  <!-- Open SFP bays -->
+  <g id="callout-sfp">
+    <text x="959" y="156" class="group-label">SFP 25–28 — OPEN</text>
+  </g>
+
+  <!-- ==================== SWITCH CHASSIS ==================== -->
+  <g id="switch-chassis">
+    <rect x="36" y="168" width="1008" height="168" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="56" y="191" class="chassis-brand">TP-Link T1600G-28TS</text>
+    <text x="1024" y="191" class="chassis-meta" text-anchor="end">Even ports: top row  ·  Odd ports: bottom row  ·  SFP: right</text>
+
+    <!-- Group dividers -->
+    <line x1="316" y1="204" x2="316" y2="320" stroke="#334155" stroke-width="1"/>
+    <line x1="596" y1="204" x2="596" y2="320" stroke="#334155" stroke-width="1"/>
+    <line x1="874" y1="204" x2="874" y2="320" stroke="#334155" stroke-width="1"/>
+
+    <!-- ===== GROUP 1: PORTS 1-8 ===== -->
+    <!-- Top row (2 = Router Uplink; 4, 6, 8 = Open) -->
+    <g id="ports-1-8-top">
+      <rect x="60"  y="206" width="52" height="44" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.25"/>
+      <text x="86"  y="225" class="port-num" fill="#ffffff">2</text>
+      <text x="86"  y="240" class="port-tag" fill="#fee2e2">UPLINK</text>
+
+      <rect x="120" y="206" width="52" height="44" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="146" y="225" class="port-num" fill="#64748b">4</text>
+      <text x="146" y="240" class="port-tag" fill="#475569">OPEN</text>
+
+      <rect x="180" y="206" width="52" height="44" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="206" y="225" class="port-num" fill="#64748b">6</text>
+      <text x="206" y="240" class="port-tag" fill="#475569">OPEN</text>
+
+      <rect x="240" y="206" width="52" height="44" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="266" y="225" class="port-num" fill="#64748b">8</text>
+      <text x="266" y="240" class="port-tag" fill="#475569">OPEN</text>
+    </g>
+
+    <!-- Bottom row (1, 3, 5, 7 = iDRAC) -->
+    <g id="ports-1-8-bottom">
+      <rect x="60"  y="272" width="52" height="44" rx="5" fill="#b45309" stroke="#fbbf24" stroke-width="1.25"/>
+      <text x="86"  y="291" class="port-num" fill="#ffffff">1</text>
+      <text x="86"  y="306" class="port-tag" fill="#fef3c7">iDRAC</text>
+
+      <rect x="120" y="272" width="52" height="44" rx="5" fill="#b45309" stroke="#fbbf24" stroke-width="1.25"/>
+      <text x="146" y="291" class="port-num" fill="#ffffff">3</text>
+      <text x="146" y="306" class="port-tag" fill="#fef3c7">iDRAC</text>
+
+      <rect x="180" y="272" width="52" height="44" rx="5" fill="#b45309" stroke="#fbbf24" stroke-width="1.25"/>
+      <text x="206" y="291" class="port-num" fill="#ffffff">5</text>
+      <text x="206" y="306" class="port-tag" fill="#fef3c7">iDRAC</text>
+
+      <rect x="240" y="272" width="52" height="44" rx="5" fill="#b45309" stroke="#fbbf24" stroke-width="1.25"/>
+      <text x="266" y="291" class="port-num" fill="#ffffff">7</text>
+      <text x="266" y="306" class="port-tag" fill="#fef3c7">iDRAC</text>
+    </g>
+
+    <!-- ===== GROUP 2: PORTS 9-16 ===== -->
+    <!-- Top row (10, 12, 14, 16 = Main Server) -->
+    <g id="ports-9-16-top">
+      <rect x="340" y="206" width="52" height="44" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="366" y="225" class="port-num" fill="#ffffff">10</text>
+      <text x="366" y="240" class="port-tag" fill="#dbeafe">MAIN</text>
+
+      <rect x="400" y="206" width="52" height="44" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="426" y="225" class="port-num" fill="#ffffff">12</text>
+      <text x="426" y="240" class="port-tag" fill="#dbeafe">MAIN</text>
+
+      <rect x="460" y="206" width="52" height="44" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="486" y="225" class="port-num" fill="#ffffff">14</text>
+      <text x="486" y="240" class="port-tag" fill="#dbeafe">MAIN</text>
+
+      <rect x="520" y="206" width="52" height="44" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="546" y="225" class="port-num" fill="#ffffff">16</text>
+      <text x="546" y="240" class="port-tag" fill="#dbeafe">MAIN</text>
+    </g>
+
+    <!-- Bottom row (9, 11, 13 = Server 2 LACP Trunk VLAN 20/30; 15 = Standalone PXE VLAN 50) -->
+    <g id="ports-9-16-bottom">
+      <rect x="340" y="272" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="366" y="291" class="port-num" fill="#ffffff">9</text>
+      <text x="366" y="306" class="port-tag" fill="#ccfbf1">SRV2</text>
+
+      <rect x="400" y="272" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="426" y="291" class="port-num" fill="#ffffff">11</text>
+      <text x="426" y="306" class="port-tag" fill="#ccfbf1">SRV2</text>
+
+      <rect x="460" y="272" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="486" y="291" class="port-num" fill="#ffffff">13</text>
+      <text x="486" y="306" class="port-tag" fill="#ccfbf1">SRV2</text>
+
+      <rect x="520" y="272" width="52" height="44" rx="5" fill="#0e7490" stroke="#67e8f9" stroke-width="1.5"/>
+      <text x="546" y="291" class="port-num" fill="#ffffff">15</text>
+      <text x="546" y="306" class="port-tag" fill="#cffafe">PXE·50</text>
+    </g>
+
+    <!-- ===== GROUP 3: PORTS 17-24 ===== -->
+    <!-- Top row (18, 20, 22 = compute-02 LAG3 VLAN 20/30; 24 = Standalone PXE VLAN 50) -->
+    <g id="ports-17-24-top">
+      <rect x="620" y="206" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="646" y="225" class="port-num" fill="#ffffff">18</text>
+      <text x="646" y="240" class="port-tag" fill="#ccfbf1">SRV3</text>
+
+      <rect x="680" y="206" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="706" y="225" class="port-num" fill="#ffffff">20</text>
+      <text x="706" y="240" class="port-tag" fill="#ccfbf1">SRV3</text>
+
+      <rect x="740" y="206" width="52" height="44" rx="5" fill="#0d9488" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="766" y="225" class="port-num" fill="#ffffff">22</text>
+      <text x="766" y="240" class="port-tag" fill="#ccfbf1">SRV3</text>
+
+      <rect x="800" y="206" width="52" height="44" rx="5" fill="#0e7490" stroke="#67e8f9" stroke-width="1.5"/>
+      <text x="826" y="225" class="port-num" fill="#ffffff">24</text>
+      <text x="826" y="240" class="port-tag" fill="#cffafe">PXE·50</text>
+    </g>
+
+    <!-- Bottom row (17, 19, 21, 23 = Server 4, recorded) -->
+    <g id="ports-17-24-bottom">
+      <rect x="620" y="272" width="52" height="44" rx="5" fill="#3b2f5c" stroke="#a78bfa" stroke-width="1.25" stroke-dasharray="4,2"/>
+      <text x="646" y="291" class="port-num" fill="#ede9fe">17</text>
+      <text x="646" y="306" class="port-tag" fill="#c4b5fd">SRV4</text>
+
+      <rect x="680" y="272" width="52" height="44" rx="5" fill="#3b2f5c" stroke="#a78bfa" stroke-width="1.25" stroke-dasharray="4,2"/>
+      <text x="706" y="291" class="port-num" fill="#ede9fe">19</text>
+      <text x="706" y="306" class="port-tag" fill="#c4b5fd">SRV4</text>
+
+      <rect x="740" y="272" width="52" height="44" rx="5" fill="#3b2f5c" stroke="#a78bfa" stroke-width="1.25" stroke-dasharray="4,2"/>
+      <text x="766" y="291" class="port-num" fill="#ede9fe">21</text>
+      <text x="766" y="306" class="port-tag" fill="#c4b5fd">SRV4</text>
+
+      <rect x="800" y="272" width="52" height="44" rx="5" fill="#3b2f5c" stroke="#a78bfa" stroke-width="1.25" stroke-dasharray="4,2"/>
+      <text x="826" y="291" class="port-num" fill="#ede9fe">23</text>
+      <text x="826" y="306" class="port-tag" fill="#c4b5fd">SRV4</text>
+    </g>
+
+    <!-- ===== SFP BAYS: PORTS 25-28 ===== -->
+    <g id="ports-sfp">
+      <rect x="896" y="206" width="56" height="44" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="924" y="225" class="sfp-num">26</text>
+      <text x="924" y="240" class="sfp-tag">SFP</text>
+
+      <rect x="966" y="206" width="56" height="44" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="994" y="225" class="sfp-num">28</text>
+      <text x="994" y="240" class="sfp-tag">SFP</text>
+
+      <rect x="896" y="272" width="56" height="44" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="924" y="291" class="sfp-num">25</text>
+      <text x="924" y="306" class="sfp-tag">SFP</text>
+
+      <rect x="966" y="272" width="56" height="44" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="994" y="291" class="sfp-num">27</text>
+      <text x="994" y="306" class="sfp-tag">SFP</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM ROW CALLOUTS (Odd Ports) ==================== -->
+
+  <!-- iDRAC Ports: 1, 3, 5, 7 -->
+  <g id="callout-idrac">
+    <line x1="86"  y1="336" x2="86"  y2="372" stroke="#d97706" stroke-width="2"/>
+    <line x1="146" y1="336" x2="146" y2="372" stroke="#d97706" stroke-width="2"/>
+    <line x1="206" y1="336" x2="206" y2="372" stroke="#d97706" stroke-width="2"/>
+    <line x1="266" y1="336" x2="266" y2="372" stroke="#d97706" stroke-width="2"/>
+    <rect x="46" y="372" width="260" height="52" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.75"/>
+    <text x="176" y="394" class="box-title" fill="#92400e">iDRAC / OOB Management</text>
+    <text x="176" y="411" class="box-sub" fill="#b45309">Ports 1, 3, 5, 7  ·  Server mapping TBD</text>
+  </g>
+
+  <!-- Server 2 (Active Focus): 9, 11, 13 (LACP V20/30), 15 (PXE V50 standalone) -->
+  <g id="callout-server-2">
+    <line x1="366" y1="336" x2="366" y2="372" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="426" y1="336" x2="426" y2="372" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="486" y1="336" x2="486" y2="372" stroke="#0d9488" stroke-width="2.25"/>
+    <line x1="546" y1="336" x2="546" y2="372" stroke="#0e7490" stroke-width="2.25"/>
+    <rect x="326" y="372" width="260" height="52" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="456" y="394" class="box-title" fill="#115e59">compute-01 — Alpine k3s (384 GB)</text>
+    <text x="456" y="411" class="box-sub" fill="#0f766e">P15: PXE (V50)  ·  P9,11,13: LAG2 (V20,30)</text>
+  </g>
+
+  <!-- Server 4 (Recorded / Future): 17, 19, 21, 23 -->
+  <g id="callout-server-4">
+    <line x1="646" y1="336" x2="646" y2="372" stroke="#7c3aed" stroke-width="1.75" stroke-dasharray="4,3"/>
+    <line x1="706" y1="336" x2="706" y2="372" stroke="#7c3aed" stroke-width="1.75" stroke-dasharray="4,3"/>
+    <line x1="766" y1="336" x2="766" y2="372" stroke="#7c3aed" stroke-width="1.75" stroke-dasharray="4,3"/>
+    <line x1="826" y1="336" x2="826" y2="372" stroke="#7c3aed" stroke-width="1.75" stroke-dasharray="4,3"/>
+    <rect x="606" y="372" width="260" height="52" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="736" y="394" class="box-title" fill="#5b21b6">Server 4 — Recorded (Future)</text>
+    <text x="736" y="411" class="box-sub" fill="#6d28d9">Ports 17, 19, 21, 23  ·  4× 1GbE bond</text>
+  </g>
+
+  <!-- ==================== LEGEND & MAINTENANCE NOTE ==================== -->
+  <g id="legend">
+    <line x1="36" y1="450" x2="1044" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="36"  y="466" width="14" height="14" rx="3" fill="#dc2626"/>
+    <text x="56"  y="477" class="legend-text">Uplink (Port 2)</text>
+
+    <rect x="164" y="466" width="14" height="14" rx="3" fill="#b45309"/>
+    <text x="184" y="477" class="legend-text">iDRAC (1, 3, 5, 7)</text>
+
+    <rect x="304" y="466" width="14" height="14" rx="3" fill="#2563eb"/>
+    <text x="324" y="477" class="legend-text">Main Server (Active)</text>
+
+    <rect x="464" y="466" width="14" height="14" rx="3" fill="#0d9488"/>
+    <text x="484" y="477" class="legend-text">Compute (LACP)</text>
+
+    <rect x="608" y="466" width="14" height="14" rx="3" fill="#0e7490"/>
+    <text x="628" y="477" class="legend-text">PXE (VLAN 50)</text>
+
+    <rect x="768" y="466" width="14" height="14" rx="3" fill="#3b2f5c" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="788" y="477" class="legend-text">Server 4 (Recorded)</text>
+
+    <rect x="928" y="466" width="14" height="14" rx="3" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="948" y="477" class="legend-text">Open / Unused</text>
+
+    <text x="36" y="510" class="note-text">Source of truth: infrastructure/cabling.md  ·  Solid boxes = current focus  ·  Dashed boxes = recorded future capacity  ·  Per-port NIC names &amp; iDRAC-to-server mapping TBD</text>
+  </g>
+</svg>

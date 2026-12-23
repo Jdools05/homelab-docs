@@ -20,7 +20,7 @@ flowchart TB
     VMBR0 --> TS0["tailscale0 — WireGuard remote access"]
 ```
 
-The OPNsense VM sits between the ISP and the internal network, handling NAT, routing, and firewall rules. The Proxmox host connects via a 4-link LACP bond (`bond0`) that bridges into `vmbr0`. All traffic currently flows untagged on `vmbr0` to the switch uplink.
+The OPNsense VM sits between the ISP and the internal network, handling NAT, routing, and firewall rules. The Proxmox host connects via a 4-link LACP bond (`bond0`) that bridges into `vmbr0`. All traffic currently flows untagged on `vmbr0` to the switch uplink. For the physical port-by-port wiring on the TP-Link T1600G-28TS (including Server 2 and recorded future servers), see [cabling.md](./cabling.md).
 
 ## Proxmox Host Network
 

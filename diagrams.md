@@ -84,7 +84,7 @@ flowchart TB
 
 ## 2. Network Topology
 
-Physical and virtual network layout. OPNsense sits between the ISP and everything else — it treats the home LAN as its WAN (DHCP) and serves the homelab LAN (`10.10.x.1/16`, default-deny inbound, masquerade outbound).
+Physical and virtual network layout. OPNsense sits between the ISP and everything else — it treats the home LAN as its WAN (DHCP) and serves the homelab LAN (`10.10.x.1/16`, default-deny inbound, masquerade outbound). For the physical port-by-port switch faceplate and cabling table, see [infrastructure/cabling.md](./infrastructure/cabling.md) ([switch-port-map.svg](./infrastructure/switch-port-map.svg)).
 
 ```mermaid
 flowchart TB
