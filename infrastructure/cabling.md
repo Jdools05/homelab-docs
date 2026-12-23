@@ -2,7 +2,7 @@
 
 Canonical reference for physical switch connections on the **TP-Link T1600G-28TS** (24× 1GbE RJ45 + 4× SFP).
 
-> **Current focus:** **Main Server**, **compute-01** *(Server 2)*, and **compute-02** *(Server 3)* (PXE boot / diskless RAM-disk `k3s` workers). **Server 4** is recorded here so every occupied switch port is accounted for, but it is not actively configured yet.
+> **Current focus:** **Main Server** is active. **compute-01** *(Server 2)* and **compute-02** *(Server 3)* (PXE boot / diskless RAM-disk `k3s` workers) remain cabled and configured on the switch, but are currently powered down (on-demand). **Server 4** is recorded here so every occupied switch port is accounted for, but it is not actively configured yet.
 
 ---
 
@@ -32,8 +32,8 @@ flowchart TB
     end
 
     MAIN["Main Server (Active)<br/>Proxmox VE 9.2 · 2× E5-2667 v3<br/>128 GB DDR4 · bond0 (LACP)"]
-    SRV2["compute-01 (Server 2 — Active)<br/>2× E5-2697 v2 · 384 GB DDR3<br/>Alpine RAM-disk + NFS (VLAN 20)"]
-    SRV3["compute-02 (Server 3 — Active)<br/>2× E5-2697 v2 · 330.6 GiB usable*<br/>Alpine RAM-disk + NFS (VLAN 20)"]
+    SRV2["compute-01 (Server 2 — Powered down)<br/>2× E5-2697 v2 · 384 GB DDR3<br/>Alpine RAM-disk + NFS (VLAN 20)"]
+    SRV3["compute-02 (Server 3 — Powered down)<br/>2× E5-2697 v2 · 330.6 GiB usable*<br/>Alpine RAM-disk + NFS (VLAN 20)"]
     SRV4["Server 4 (Recorded)<br/>Future capacity"]
     OOB["Server iDRAC Interfaces<br/>(1, 3, 5, 7 — mapping TBD)"]
 
@@ -63,22 +63,22 @@ Update this table whenever cables move, get color-coded, or VLANs are assigned.
 | **6** | Top | — | Open | — | — | Available |
 | **7** | Bottom | iDRAC (server TBD) | Recorded | Untagged (default) | *(unlabeled)* | Out-of-band management |
 | **8** | Top | — | Open | — | — | Available |
-| **9** | Bottom | **Server 2** | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **9** | Bottom | **Server 2** | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **10** | Top | **Main Server** | Active | Native + Trunk `10,20,30,50` active (`40` planned) | *(unlabeled)* | `LAG1` / `bond0` LACP member (`eno1`–`eno4`, exact port TBD) |
-| **11** | Bottom | **Server 2** | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **11** | Bottom | **Server 2** | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **12** | Top | **Main Server** | Active | Native + Trunk `10,20,30,50` active (`40` planned) | *(unlabeled)* | `LAG1` / `bond0` LACP member (`eno1`–`eno4`, exact port TBD) |
-| **13** | Bottom | **Server 2** | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **13** | Bottom | **Server 2** | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG2` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **14** | Top | **Main Server** | Active | Native + Trunk `10,20,30,50` active (`40` planned) | *(unlabeled)* | `LAG1` / `bond0` LACP member (`eno1`–`eno4`, exact port TBD) |
-| **15** | Bottom | **Server 2** | Active | Access VLAN **`50`** (active, PVID `50`) | *(unlabeled)* | **Standalone PXE boot port** (`eth0`, `xx:xx:xx:xx:xx:e4`) |
+| **15** | Bottom | **Server 2** | Powered down | Access VLAN **`50`** (active, PVID `50`) | *(unlabeled)* | **Standalone PXE boot port** (`eth0`, `xx:xx:xx:xx:xx:e4`) |
 | **16** | Top | **Main Server** | Active | Native + Trunk `10,20,30,50` active (`40` planned) | *(unlabeled)* | `LAG1` / `bond0` LACP member (`eno1`–`eno4`, exact port TBD) |
 | **17** | Bottom | Server 4 | Recorded | TBD | *(unlabeled)* | 4× 1GbE bonded group (future) |
-| **18** | Top | **compute-02** *(Server 3)* | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **18** | Top | **compute-02** *(Server 3)* | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **19** | Bottom | Server 4 | Recorded | TBD | *(unlabeled)* | 4× 1GbE bonded group (future) |
-| **20** | Top | **compute-02** *(Server 3)* | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **20** | Top | **compute-02** *(Server 3)* | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **21** | Bottom | Server 4 | Recorded | TBD | *(unlabeled)* | 4× 1GbE bonded group (future) |
-| **22** | Top | **compute-02** *(Server 3)* | Active | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
+| **22** | Top | **compute-02** *(Server 3)* | Powered down | Trunk VLAN **`20,30`** active | *(unlabeled)* | `LAG3` 3× 1GbE Active LACP member (`eth1–eth3`) |
 | **23** | Bottom | Server 4 | Recorded | TBD | *(unlabeled)* | 4× 1GbE bonded group (future) |
-| **24** | Top | **compute-02** *(Server 3)* | Active | Access VLAN **`50`** (active, PVID `50`) | *(unlabeled)* | **Standalone PXE boot port** (`eth0`, `xx:xx:xx:xx:xx:5b`) |
+| **24** | Top | **compute-02** *(Server 3)* | Powered down | Access VLAN **`50`** (active, PVID `50`) | *(unlabeled)* | **Standalone PXE boot port** (`eth0`, `xx:xx:xx:xx:xx:5b`) |
 | **25–28** | Right | — (SFP) | Open | — | — | 4× SFP uplink bays unused |
 
 ---
@@ -88,8 +88,8 @@ Update this table whenever cables move, get color-coded, or VLANs are assigned.
 | Server | Switch Ports | Link Config | Role / Notes | Focus |
 |---|---|---|---|---|
 | **Main Server** | `10, 12, 14, 16` | 4× 1GbE LACP (`LAG1` / `bond0` → `vmbr0`, trunk `10, 20, 30, 50` active; `40` planned) | Proxmox VE 9.2.11 host (OPNsense, k3s, Nextcloud, media, NAS, `storage-vm`, `netboot-xyz`) | Active |
-| **compute-01** *(Server 2)* | `15` + `9, 11, 13` | Port `15` standalone (VLAN `50` PXE, active); `9, 11, 13` 3× 1GbE LACP (`LAG2`, VLANs `20, 30` active) | 2× E5-2697 v2 (24C/48T), 384 GB DDR3, Alpine 3.23.8 RAM-disk (`100.x.x.x`) + NFS + `k3s-agent` (`10.10.x.30`) | Active |
-| **compute-02** *(Server 3)* | `24` + `18, 20, 22` | Port `24` standalone (VLAN `50` PXE, active); `18, 20, 22` 3× 1GbE LACP (`LAG3`, VLANs `20, 30` active) | 2× E5-2697 v2 (24C/48T), 384 GB DDR3 (`330.6 GiB` usable; `DIMM A1` warning), Alpine 3.23.8 RAM-disk (`100.x.x.x`) + NFS + `k3s-agent` (`10.10.x.31`) | Active |
+| **compute-01** *(Server 2)* | `15` + `9, 11, 13` | Port `15` standalone (VLAN `50` PXE, active); `9, 11, 13` 3× 1GbE LACP (`LAG2`, VLANs `20, 30` active) | 2× E5-2697 v2 (24C/48T), 384 GB DDR3, Alpine 3.23.8 RAM-disk (`100.x.x.x`) + NFS + `k3s-agent` (`10.10.x.30`) | Powered down (on-demand) |
+| **compute-02** *(Server 3)* | `24` + `18, 20, 22` | Port `24` standalone (VLAN `50` PXE, active); `18, 20, 22` 3× 1GbE LACP (`LAG3`, VLANs `20, 30` active) | 2× E5-2697 v2 (24C/48T), 384 GB DDR3 (`330.6 GiB` usable; `DIMM A1` warning), Alpine 3.23.8 RAM-disk (`100.x.x.x`) + NFS + `k3s-agent` (`10.10.x.31`) | Powered down (on-demand) |
 | **Server 4** | `17, 19, 21, 23` | 4× 1GbE bonded group | Recorded for future use | Recorded |
 
 ---
