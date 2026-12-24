@@ -333,8 +333,8 @@ flowchart LR
 flowchart LR
     POD["App Pod"] --> PVC["PVC<br/>(RWO)"]
     PVC --> SC{"StorageClass"}
-    SC -->|longhorn<br/>(default)| LV["Longhorn volume"]
-    SC -->|longhorn-static<br/>(explicit PVCs)| LV
+    SC -->|"longhorn<br/>(default)"| LV["Longhorn volume"]
+    SC -->|"longhorn-static<br/>(explicit PVCs)"| LV
     LV --> R1["Replica 1<br/>node A"]
     LV --> R2["Replica 2<br/>node B"]
     R1 --> THIN["MainThin pool (30 TB)<br/>on Proxmox host"]
