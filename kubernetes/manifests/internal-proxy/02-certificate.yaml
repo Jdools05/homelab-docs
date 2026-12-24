@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: internal-jdools-tls
+  namespace: internal-proxy
+spec:
+  secretName: internal-jdools-tls
+  issuerRef:
+    name: letsencrypt-cloudflare
+    kind: ClusterIssuer
+  commonName: "*.internal.jdools.com"
+  dnsNames:
+    - "*.internal.jdools.com"
+    - "internal.jdools.com"

@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: caddy-config
+  namespace: internal-proxy
+data:
+  Caddyfile: |
+    {
+      auto_https off
+      admin 127.0.0.1:2019
+    }
+
+    (internal_tls) {
+      tls /tls/tls.crt /tls/tls.key
+    }
+
+    # Redirect all plain HTTP traffic to HTTPS
+    :80 {
+      handle /healthz {
+        respond "ok" 200
+      }
+      handle {
+        redir https://{host}{uri} permanent
+      }
+    }
+
+    # --- In-cluster k3s services ---
+
+    https://grafana.internal.jdools.com {
+      import internal_tls
+      reverse_proxy http://prometheus-stack-grafana.monitoring.svc.cluster.local:80
+    }
+
+    https://prometheus.internal.jdools.com {
+      import internal_tls
+      reverse_proxy http://prometheus-stack-kube-prom-prometheus.monitoring.svc.cluster.local:9090
+    }
+
+    https://alertmanager.internal.jdools.com {
+      import internal_tls
+      reverse_proxy http://prometheus-stack-kube-prom-alertmanager.monitoring.svc.cluster.local:9093
+    }
+
+    https://longhorn.internal.jdools.com {
+      import internal_tls
+      reverse_proxy http://longhorn-frontend.longhorn-system.svc.cluster.local:80
+    }
+
+    # --- External tailnet VMs (via internal-egress ProxyGroup) ---
+
+    https://pve.internal.jdools.com {
+      import internal_tls
+      reverse_proxy https://proxmox-egress.internal-proxy.svc.cluster.local:8006 {
+        transport http {
+          tls_insecure_skip_verify
+        }
+      }
+    }
+
+    https://opnsense.internal.jdools.com {
+      import internal_tls
+      reverse_proxy https://opnsense-egress.internal-proxy.svc.cluster.local:443 {
+        header_up Host {host}
+        transport http {
+          tls_insecure_skip_verify
+        }
+      }
+    }
+
+    https://vaultwarden.internal.jdools.com {
+      import internal_tls
+      reverse_proxy http://vaultwarden-egress.internal-proxy.svc.cluster.local:8000
+    }
+
+    https://nextcloud.internal.jdools.com {
+      import internal_tls
+      reverse_proxy https://nextcloud-egress.internal-proxy.svc.cluster.local:443 {
+        header_up Host {host}
+        transport http {
+          tls_insecure_skip_verify
+        }
+      }
+    }

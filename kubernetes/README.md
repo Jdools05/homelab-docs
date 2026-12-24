@@ -9,6 +9,7 @@ This directory contains documentation for the k3s Kubernetes cluster running on 
 - **[namespaces.md](./namespaces.md)** - Namespace layout, purpose, and resource allocation
 - **[monitoring.md](./monitoring.md)** - Prometheus + Grafana stack: install, access, and Helm management
 - **[tailscale-operator.md](./tailscale-operator.md)** - Tailscale operator for Tailnet exposure of internal services (MagicDNS, auth tag, proxy pods)
+- **[internal-https.md](./internal-https.md)** - Wildcard TLS (`*.internal.jdools.com`) via cert-manager (Cloudflare DNS-01) and dedicated Caddy reverse proxy
 - **[persistent-storage.md](./persistent-storage.md)** - Longhorn storage classes, PVCs, and volume management
 - **[manifests/](./manifests/)** - Current Kubernetes resource YAML files (exported from cluster)
 

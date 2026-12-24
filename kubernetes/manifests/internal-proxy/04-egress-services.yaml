@@ -1,0 +1,65 @@
+# Egress services routed through the shared `internal-egress` Tailscale ProxyGroup.
+# Confirm each target's actual listening port/protocol and update Caddyfile if needed.
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxmox-egress
+  namespace: internal-proxy
+  annotations:
+    tailscale.com/tailnet-fqdn: "proxmox.taile4e2f7.ts.net"
+    tailscale.com/proxy-group: "internal-egress"
+spec:
+  type: ExternalName
+  externalName: placeholder
+  ports:
+    - name: https
+      port: 8006
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opnsense-egress
+  namespace: internal-proxy
+  annotations:
+    tailscale.com/tailnet-fqdn: "opnsense.taile4e2f7.ts.net"
+    tailscale.com/proxy-group: "internal-egress"
+spec:
+  type: ExternalName
+  externalName: placeholder
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vaultwarden-egress
+  namespace: internal-proxy
+  annotations:
+    tailscale.com/tailnet-fqdn: "vaultwarden.taile4e2f7.ts.net"
+    tailscale.com/proxy-group: "internal-egress"
+spec:
+  type: ExternalName
+  externalName: placeholder
+  ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextcloud-egress
+  namespace: internal-proxy
+  annotations:
+    tailscale.com/tailnet-fqdn: "nextcloud.taile4e2f7.ts.net"
+    tailscale.com/proxy-group: "internal-egress"
+spec:
+  type: ExternalName
+  externalName: placeholder
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP

@@ -228,8 +228,5 @@ kubectl get pods -n tailscale-system
 
 - `tailscale-operator` release: **deployed** (chart revision 3 after the tag fix).
 - Operator pod: `Running`; device tagged and connected.
-- Proxy StatefulSets `ts-prometheus-stack-grafana` and
-  `ts-prometheus-stack-kube-prom-prometheus`: `Running`, 1/1 ready.
-- Grafana and Prometheus reachable at their MagicDNS hostnames from any tailnet
-  device. See [monitoring.md](./monitoring.md) for the Ingress and port-forward
-  alternatives.
+- Superseded for internal web UIs by the wildcard HTTPS Caddy proxy in [internal-https.md](./internal-https.md) (`*.internal.jdools.com`, fronted by `ts-internal-proxy` and `internal-egress` `ProxyGroup`).
+- The earlier standalone HTTP-only `tailscale.com/expose` proxies on `prometheus-stack-grafana` and `prometheus-stack-kube-prom-prometheus` have been removed.

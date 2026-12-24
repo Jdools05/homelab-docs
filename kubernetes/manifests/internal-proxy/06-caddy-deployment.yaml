@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: caddy
+  namespace: internal-proxy
+  labels:
+    app: caddy-internal-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: caddy-internal-proxy
+  template:
+    metadata:
+      labels:
+        app: caddy-internal-proxy
+    spec:
+      containers:
+        - name: caddy
+          image: caddy:2-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+          ports:
+            - name: http
+              containerPort: 80
+            - name: https
+              containerPort: 443
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            # Mount directories (not subPath) so Kubernetes rotates secrets/configmaps in place.
+            - name: caddy-config
+              mountPath: /etc/caddy
+              readOnly: true
+            - name: tls-certs
+              mountPath: /tls
+              readOnly: true
+            - name: caddy-data
+              mountPath: /data
+            - name: caddy-state
+              mountPath: /config
+        # Lightweight watcher that reloads Caddy when cert-manager renews the TLS Secret
+        # or when the Caddyfile ConfigMap is updated.
+        - name: config-reloader
+          image: caddy:2-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - |
+              last=""
+              while true; do
+                curr="$(sha256sum /etc/caddy/Caddyfile /tls/tls.crt 2>/dev/null || true)"
+                if [ -n "$last" ] && [ "$curr" != "$last" ]; then
+                  echo "$(date -Iseconds) change detected, reloading Caddy..."
+                  caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile --address 127.0.0.1:2019 --force || true
+                fi
+                last="$curr"
+                sleep 30
+              done
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: caddy-config
+              mountPath: /etc/caddy
+              readOnly: true
+            - name: tls-certs
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: caddy-config
+          configMap:
+            name: caddy-config
+        - name: tls-certs
+          secret:
+            secretName: internal-jdools-tls
+        - name: caddy-data
+          emptyDir: {}
+        - name: caddy-state
+          emptyDir: {}
